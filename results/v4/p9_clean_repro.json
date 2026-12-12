@@ -1,0 +1,249 @@
+{
+ "script": "theory/p9_clean_repro.py",
+ "commit": "fd134d716897bd72a6a0d01c5d29d9d4f6897721",
+ "checkout": "clean checkout (local folder)",
+ "python": "3.11.9",
+ "started": "2026-12-03T16:18:21",
+ "commands": [
+  {
+   "name": "p6b_cert",
+   "command": "python theory/p6b_cert.py exact 17 1/10:53/50 1/5:59/50 3/10:53/40 2/5:3/2 1/2:69/40 3/5:1999/1000 7/10:119/50 3/4:529/200 4/5:2999/1000 9/10:2179/500",
+   "free_gb_before": 13.7,
+   "mode": "run",
+   "exit": 0,
+   "sec": 2.7,
+   "log": "results\\v4\\p9_repro_p6b_cert.log",
+   "result": {
+    "exact": 10,
+    "closed": 10
+   }
+  },
+  {
+   "name": "p6c_cert",
+   "command": "python theory/p6c_cert.py results/v4/p6c_specs.json",
+   "free_gb_before": 13.7,
+   "mode": "run",
+   "exit": 0,
+   "sec": 9.8,
+   "log": "results\\v4\\p9_repro_p6c_cert.log",
+   "result": {
+    "rows": 10,
+    "closed": 10
+   }
+  },
+  {
+   "name": "p8_regen_interval",
+   "command": "python theory/p8_regen_interval.py run",
+   "free_gb_before": 13.7,
+   "mode": "run",
+   "exit": 0,
+   "sec": 311.9,
+   "log": "results\\v4\\p9_repro_p8_regen_interval.log",
+   "result": {
+    "identical_results": true,
+    "cover2_leaves_compared": 60,
+    "hybrid_leaves_compared": 18,
+    "n_uniform_closed": 60,
+    "n_hybrid_closed": 18,
+    "min_lnr_over_lnrA_b1": 0.8696660347414752,
+    "min_hybrid_lnr_over_lnrB_b1": 0.8608283046386095
+   }
+  },
+  {
+   "name": "p8_run_checks",
+   "command": "python theory/p8_run_checks.py",
+   "free_gb_before": 13.9,
+   "mode": "run",
+   "exit": 0,
+   "sec": 901.9,
+   "log": "results\\v4\\p9_repro_p8_run_checks.log",
+   "result": {
+    "p6c_checks": true,
+    "p6b_checks": true,
+    "p6_checks": true,
+    "p6d_checks": true,
+    "pc_independent_P6C": true,
+    "pc_independent_P6B": true
+   }
+  },
+  {
+   "name": "p6b_checks",
+   "command": "python theory/p6b_checks.py",
+   "free_gb_before": 13.9,
+   "mode": "run",
+   "exit": 0,
+   "sec": 23.5,
+   "log": "results\\v4\\p9_repro_p6b_checks.log",
+   "result": true
+  },
+  {
+   "name": "pc_independent_P6B",
+   "command": "python p6/pc_independent_P6B.py",
+   "mode": "covered",
+   "covered_by": "p8_run_checks",
+   "result": true
+  },
+  {
+   "name": "p6_checks",
+   "command": "python theory/p6_checks.py",
+   "mode": "covered",
+   "covered_by": "p8_run_checks",
+   "result": true
+  },
+  {
+   "name": "p6_rate_lp",
+   "command": "python theory/p6_rate_lp.py 10",
+   "free_gb_before": 13.9,
+   "mode": "run",
+   "exit": 1,
+   "sec": 1103.2,
+   "log": "results\\v4\\p9_repro_p6_rate_lp.log",
+   "result": {
+    "cells": 328,
+    "nmax": 10,
+    "elapsed_sec": 531.5
+   },
+   "note": "stopped by HiGHS 'Solve error' at n=10, m=15, x=5 while free RAM was 0.4-1.7 GB (other jobs started on the machine at ~16:52: a detector worker and local LLM servers); not retried (rule: >= 6 GB free)",
+   "partial_comparison": {
+    "cells_solved": 328,
+    "cells_in_committed_file": 348,
+    "cells_compared": 328,
+    "gap_key": "gap",
+    "max_abs_gap_diff": 3.3306690738754696e-16
+   }
+  },
+  {
+   "name": "p6b_na",
+   "command": "python theory/p6b_na.py",
+   "mode": "not run",
+   "note": "needs about six minutes of LP solves; free RAM < 6 GB after the stop; syntax checked only (python -m py_compile)",
+   "syntax_ok": true
+  },
+  {
+   "name": "p8_position_lp",
+   "command": "python theory/p8_position_lp.py",
+   "mode": "run (after the stop, by hand)",
+   "exit": 0,
+   "sec": 13.8,
+   "log": "results\\v4\\p9_repro_p8_position_lp.log",
+   "result": {
+    "first_below_last_certified": true,
+    "difference_last_minus_first": "1/4050"
+   }
+  },
+  {
+   "name": "v5_numbers",
+   "command": "python theory/v5_numbers.py",
+   "mode": "run (after the stop, by hand)",
+   "exit": 0,
+   "sec": 3.2,
+   "log": "results\\v4\\p9_repro_v5_numbers.log"
+  }
+ ],
+ "numbers_diff_lines": [],
+ "numbers_diff_timing_only": [
+  "-\\newcommand{\\nChecksSec}{25}",
+  "+\\newcommand{\\nChecksSec}{23}",
+  "-\\newcommand{\\nIndepSec}{402}",
+  "+\\newcommand{\\nIndepSec}{298}"
+ ],
+ "numbers_identical_except_timing": true,
+ "numbers_note": "v5_numbers.py reads p6_rate_lp.json and p6b_na.json; the partial p6_rate_lp.json of this run was restored from the commit before v5_numbers.py ran, so the comparison covers every other source",
+ "changed_tracked_files": [
+  " M Revision_v5/NUMBERS_MAP_v5.md",
+  " M Revision_v5/numbers_v5.json",
+  " M Revision_v5/numbers_v5.tex",
+  " M p6/pc_independent_P6B.json",
+  " M p6/pc_independent_P6C.json",
+  " M results/v4/p6_checks.json",
+  " M results/v4/p6_checks_run.log",
+  " M results/v4/p6b_cert.json",
+  " M results/v4/p6b_checks.json",
+  " M results/v4/p6b_checks_run.log",
+  " M results/v4/p6c_cert.json",
+  " M results/v4/p6c_checks.json",
+  " M results/v4/p6c_checks_run.log",
+  " M results/v4/p6c_interval.json",
+  " M results/v4/p6d_checks.json",
+  " M results/v4/p6d_checks_run.log",
+  " M results/v4/p8_checks_summary.json",
+  " M results/v4/p8_interval_compare.json",
+  " M results/v4/p8_pc_independent_P6B_run.log",
+  " M results/v4/p8_pc_independent_P6C_run.log",
+  " M results/v4/p8_position_lp.json",
+  " M results/v4/p8_regen_interval_run.log",
+  "?? results/v4/p6_rate_lp_partial_p9.json",
+  "?? results/v4/p9_clean_repro.json",
+  "?? results/v4/p9_repro_p6_rate_lp.log",
+  "?? results/v4/p9_repro_p6b_cert.log",
+  "?? results/v4/p9_repro_p6b_checks.log",
+  "?? results/v4/p9_repro_p6c_cert.log",
+  "?? results/v4/p9_repro_p8_position_lp.log",
+  "?? results/v4/p9_repro_p8_regen_interval.log",
+  "?? results/v4/p9_repro_p8_run_checks.log",
+  "?? results/v4/p9_repro_v5_numbers.log",
+  "?? theory/__pycache__/",
+  "?? theory/p9_repro_finish.py"
+ ],
+ "finished": "2026-12-03T16:59:59",
+ "p10": {
+  "commit": "3b0bcf63bc2dfcc0eb6159222b39c8d200442bf9",
+  "started": "2026-12-03T17:09:25",
+  "runs": [
+   {
+    "name": "p6_rate_lp",
+    "command": "python theory/p6_rate_lp.py 10",
+    "free_gb_before": 18.2,
+    "mode": "run",
+    "exit": 0,
+    "sec": 1671.1,
+    "log": "results\\v4\\p10_repro_p6_rate_lp.log",
+    "comparison": {
+     "cells_new": 348,
+     "cells_committed": 348,
+     "cells_compared": 348,
+     "missing": 0,
+     "max_abs_gap_diff": 3.3306690738754696e-16
+    }
+   },
+   {
+    "name": "p6b_na",
+    "command": "python theory/p6b_na.py",
+    "free_gb_before": 18.0,
+    "mode": "first call skipped every row (the script resumes from an existing results/v4/p6b_na.json; 0.6 s); re-run with the output file removed",
+    "exit": 0,
+    "sec": 0.6,
+    "log": "results\\v4\\p10_repro_p6b_na.log",
+    "comparison": {
+     "rows_new": 80,
+     "rows_committed": 80,
+     "max_abs_diff": {
+      "g_opt": 0.0,
+      "g_NA": 0.0,
+      "g_SPV": 0.0
+     },
+     "compared": 80
+    },
+    "fresh_run": {
+     "sec": 486.9,
+     "log": "results/v4/p10_repro_p6b_na_fresh.log",
+     "rows": 80,
+     "rows_committed": 80,
+     "max_abs_diff": {
+      "g_NA": 0.0,
+      "g_NA_lo": 0.0,
+      "g_NA_hi": 0.0,
+      "g_opt": 0.0,
+      "g_SPV": 0.0
+     },
+     "validation_max_abs_diff": 1.27675647831893e-15,
+     "capped_12_12_x1_sec": 1192.7,
+     "exit": 0
+    }
+   }
+  ],
+  "finished": "2026-12-03",
+  "note": "P10 ran the two commands that P9 did not finish, in a clean worktree of commit 3b0bcf6 (p6_rate_lp starts from an empty list; p6b_na was re-run with its output removed). With P9, every Appendix B command has now been re-run from a clean checkout, and the outputs coincide with the stored ones (LP gaps within 3.4e-16; p6b_na identical)."
+ },
+ "all_commands_rerun_from_clean_checkout": true
+}

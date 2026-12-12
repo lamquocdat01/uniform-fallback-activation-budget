@@ -1,0 +1,157 @@
+{
+ "script": "code/p8_regen_interval.py",
+ "old_file": "p6c_interval_pre_p8.json",
+ "new_file": "p6c_interval.json",
+ "old_top_keys": [
+  "check",
+  "cover2",
+  "elapsed_last_sec",
+  "hybrid",
+  "removed_entries",
+  "script"
+ ],
+ "new_top_keys": [
+  "check",
+  "cover2",
+  "elapsed_last_sec",
+  "hybrid",
+  "runs",
+  "script"
+ ],
+ "check": {
+  "old": [
+   [
+    "3/10",
+    true,
+    26
+   ],
+   [
+    "1/2",
+    true,
+    17
+   ],
+   [
+    "3/4",
+    true,
+    8
+   ]
+  ],
+  "new": [
+   [
+    "3/10",
+    true,
+    26
+   ],
+   [
+    "1/2",
+    true,
+    17
+   ],
+   [
+    "3/4",
+    true,
+    8
+   ]
+  ],
+  "same": true
+ },
+ "cover2_bands_old": [
+  [
+   "3/10",
+   "3/4"
+  ],
+  [
+   "3/4",
+   "9/10"
+  ]
+ ],
+ "cover2_bands_new": [
+  [
+   "3/10",
+   "3/4"
+  ],
+  [
+   "3/4",
+   "9/10"
+  ]
+ ],
+ "cover2_leaves_compared": 60,
+ "cover2_diffs": [],
+ "hybrid_leaves_compared": 18,
+ "hybrid_diffs": [],
+ "identical_results": true,
+ "new_runs": [
+  {
+   "mode": "check",
+   "argv": [
+    "check"
+   ],
+   "sec": 0.9,
+   "script_sha256": "6c2806126a89644f845b54ac7e886640e19a3c55fb347677881c5da89c8bf93a",
+   "started": "2026-12-03T15:02:08"
+  },
+  {
+   "mode": "cover2",
+   "argv": [
+    "cover2",
+    "3/10",
+    "3/4",
+    "1/100"
+   ],
+   "sec": 97.5,
+   "script_sha256": "6c2806126a89644f845b54ac7e886640e19a3c55fb347677881c5da89c8bf93a",
+   "started": "2026-12-03T15:02:09"
+  },
+  {
+   "mode": "cover2",
+   "argv": [
+    "cover2",
+    "3/4",
+    "9/10",
+    "1/100"
+   ],
+   "sec": 3.7,
+   "script_sha256": "6c2806126a89644f845b54ac7e886640e19a3c55fb347677881c5da89c8bf93a",
+   "started": "2026-12-03T15:03:46"
+  },
+  {
+   "mode": "hybrid",
+   "argv": [
+    "hybrid",
+    "3/10",
+    "3/4",
+    "1/40",
+    "6"
+   ],
+   "sec": 232.1,
+   "script_sha256": "6c2806126a89644f845b54ac7e886640e19a3c55fb347677881c5da89c8bf93a",
+   "started": "2026-12-03T15:03:50"
+  }
+ ],
+ "n_uniform_closed": 60,
+ "n_uniform": 60,
+ "min_lnr_over_lnrA_b1": 0.8696660347414752,
+ "n_hybrid_closed": 18,
+ "n_hybrid": 18,
+ "min_hybrid_lnr_over_lnrB_b1": 0.8608283046386095,
+ "subband_min_lnr_over_lnrA_b1": {
+  "[3/10,7/20]": 0.8696660347414752,
+  "[7/20,21/50]": 0.9154153498004647,
+  "[21/50,23/50]": 0.9515388549463344,
+  "[23/50,9/10]": 0.9623725104711192,
+  "[3/10,3/4]": 0.8696660347414752,
+  "[3/4,9/10]": 0.9623725104711192
+ },
+ "printed": {
+  "min_lnr_over_lnrA_b1": "0.869",
+  "min_hybrid_lnr_over_lnrB_b1": "0.860",
+  "subbands": {
+   "[3/10,7/20]": "0.869",
+   "[7/20,21/50]": "0.915",
+   "[21/50,23/50]": "0.951",
+   "[23/50,9/10]": "0.962",
+   "[3/10,3/4]": "0.869",
+   "[3/4,9/10]": "0.962"
+  }
+ }
+}

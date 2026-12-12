@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.venv/
+tables/*.tex
+results/v4/*.log
+!results/v4/p6c_interval_hybrid_run.log
+cells/*.log
+cells/*.tmp
+cells/p6i_pc_results.json

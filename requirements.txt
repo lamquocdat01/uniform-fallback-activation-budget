@@ -1,0 +1,5 @@
+numpy
+scipy
+highspy
+numba       # cells/ only
+matplotlib  # theory/validate_frontier.py only

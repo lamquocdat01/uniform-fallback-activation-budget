@@ -1,0 +1,444 @@
+{
+ "script": "code/p6c_checks.py",
+ "checks": [
+  {
+   "name": "Q1 Lemma P6C.2: enumeration max >= every grid/random point (60 random indefinite quadratics, L<=4)",
+   "ok": true,
+   "info": {
+    "tests": 40842,
+    "violations": 0,
+    "sec": 2.3
+   }
+  },
+  {
+   "name": "Q2 Lemma P6C.1 with f = 1: exact max over cells = T_r(kappa) of Prop P6B.2",
+   "ok": true,
+   "info": {
+    "tests": 40,
+    "violations": 0,
+    "sec": 0.0
+   }
+  },
+  {
+   "name": "Q3 Lemma P6C.1 quadratic form = direct cell-by-cell payoff (exact)",
+   "ok": true,
+   "info": {
+    "tests": 200,
+    "violations": 0,
+    "sec": 0.0
+   }
+  },
+  {
+   "name": "Q4 Lemma P6C.0 stratum step: brute force over all subsets (true increasing weights, cells, convex PL continuation) <= relaxation at the same cell masses",
+   "ok": true,
+   "info": {
+    "tests": 1658,
+    "violations": 0,
+    "exact_over_relaxed_median": 0.8804392317380353,
+    "exact_over_relaxed_max": 1.0,
+    "sec": 6.0
+   }
+  },
+  {
+   "name": "Q5 Lemma P6C.1: relaxed stratum value (true-weight bounds) <= beta*delta + l*(Phi + pi(u)) (exact)",
+   "ok": true,
+   "info": {
+    "tests": 400,
+    "violations": 0,
+    "min_slack_over_l": 0.00010913405424134139,
+    "sec": 0.3
+   }
+  },
+  {
+   "name": "Q6 Prop P6C.2: exponential f at r_B, two-bump perturbation: Phi - kappa > 0 and = closed-form Q (float)",
+   "ok": true,
+   "info": {
+    "rows": [
+     {
+      "beta": 0.3,
+      "h": 0.05,
+      "phi_minus_kappa": 2.8069523248241968e-06,
+      "Q_closed_form": 2.8069268238050936e-06
+     },
+     {
+      "beta": 0.3,
+      "h": 0.2,
+      "phi_minus_kappa": 3.522968276853389e-05,
+      "Q_closed_form": 3.522965625972431e-05
+     },
+     {
+      "beta": 0.5,
+      "h": 0.05,
+      "phi_minus_kappa": 2.52074424175186e-05,
+      "Q_closed_form": 2.5207209380520057e-05
+     },
+     {
+      "beta": 0.5,
+      "h": 0.2,
+      "phi_minus_kappa": 0.0003149566642629831,
+      "Q_closed_form": 0.0003149564137715266
+     },
+     {
+      "beta": 0.75,
+      "h": 0.05,
+      "phi_minus_kappa": 1.8768283774103778e-05,
+      "Q_closed_form": 1.8766727556218284e-05
+     },
+     {
+      "beta": 0.75,
+      "h": 0.2,
+      "phi_minus_kappa": 0.00023031939585461958,
+      "Q_closed_form": 0.0002303177629882591
+     }
+    ],
+    "sec": 0.0
+   }
+  },
+  {
+   "name": "Q9 Prop P6C.3: c(beta), rbar(beta) > r_A; float check G >= c(beta) on 200 random step densities",
+   "ok": true,
+   "info": {
+    "rows": [
+     {
+      "beta": 0.3,
+      "c": 1.589481621776638e-07,
+      "rbar_over_rB": 0.999999359314772,
+      "one_minus": 6.406852279816633e-07,
+      "rbar_gt_rA": true
+     },
+     {
+      "beta": 0.4,
+      "c": 2.620548790037278e-07,
+      "rbar_over_rB": 0.9999991359964953,
+      "one_minus": 8.640035047413619e-07,
+      "rbar_gt_rA": true
+     },
+     {
+      "beta": 0.5,
+      "c": 3.4071501723114356e-07,
+      "rbar_over_rB": 0.999999002317186,
+      "one_minus": 9.976828140301208e-07,
+      "rbar_gt_rA": true
+     },
+     {
+      "beta": 0.6,
+      "c": 3.662109375e-07,
+      "rbar_over_rB": 0.9999989827473957,
+      "one_minus": 1.017252604262886e-06,
+      "rbar_gt_rA": true
+     },
+     {
+      "beta": 0.75,
+      "c": 2.767526127138294e-07,
+      "rbar_over_rB": 0.9999991902827108,
+      "one_minus": 8.097172892185256e-07,
+      "rbar_gt_rA": true
+     }
+    ],
+    "min_G_over_c": 21910.975740775644,
+    "sec": 0.8
+   }
+  },
+  {
+   "name": "Q7 Theorem P6C.1 certificates re-run exactly (reproduction with the author's code)",
+   "ok": true,
+   "info": {
+    "rows": [
+     {
+      "label": "beta=3/10 L=6",
+      "closed": true,
+      "mu_f": 6.887698886684291e-05,
+      "i_J": 36
+     },
+     {
+      "label": "beta=2/5 L=6",
+      "closed": true,
+      "mu_f": 0.00022764791457019959,
+      "i_J": 24
+     },
+     {
+      "label": "beta=1/2 L=6",
+      "closed": true,
+      "mu_f": 9.194843445231384e-05,
+      "i_J": 17
+     },
+     {
+      "label": "beta=3/5 L=6",
+      "closed": true,
+      "mu_f": 0.0003756993235980852,
+      "i_J": 10
+     },
+     {
+      "label": "beta=3/4 L=6",
+      "closed": true,
+      "mu_f": 0.0006565928479862634,
+      "i_J": 6
+     },
+     {
+      "label": "beta=3/10 L=8",
+      "closed": true,
+      "mu_f": 0.00019890037398168363,
+      "i_J": 32
+     },
+     {
+      "label": "beta=2/5 L=8",
+      "closed": true,
+      "mu_f": 0.0001130301350839319,
+      "i_J": 24
+     },
+     {
+      "label": "beta=1/2 L=8",
+      "closed": true,
+      "mu_f": 0.000283727165835167,
+      "i_J": 17
+     },
+     {
+      "label": "beta=3/5 L=8",
+      "closed": true,
+      "mu_f": 0.0002108791796522494,
+      "i_J": 11
+     },
+     {
+      "label": "beta=3/4 L=8",
+      "closed": true,
+      "mu_f": 0.0006688982751885738,
+      "i_J": 6
+     }
+    ],
+    "sec": 10.9
+   }
+  },
+  {
+   "name": "Q8 negative controls (must NOT close)",
+   "ok": true,
+   "info": {
+    "rows": [
+     {
+      "label": "beta=3/10 L=6",
+      "control": "a: tightness measure, r raised, same f (float kappa scan)",
+      "r": 1.4090247452692868,
+      "r_first_open": 1.4174788937409024,
+      "rel_gap": 0.006,
+      "closes": false
+     },
+     {
+      "label": "beta=2/5 L=6",
+      "control": "a: tightness measure, r raised, same f (float kappa scan)",
+      "r": 1.630887536046139,
+      "r_first_open": 1.640672861262416,
+      "rel_gap": 0.006,
+      "closes": false
+     },
+     {
+      "label": "beta=1/2 L=6",
+      "control": "a: tightness measure, r raised, same f (float kappa scan)",
+      "r": 1.9345430978613092,
+      "r_first_open": 1.946150356448477,
+      "rel_gap": 0.006,
+      "closes": false
+     },
+     {
+      "label": "beta=3/5 L=6",
+      "control": "a: tightness measure, r raised, same f (float kappa scan)",
+      "r": 2.3689550219817384,
+      "r_first_open": 2.3831687521136287,
+      "rel_gap": 0.006,
+      "closes": false
+     },
+     {
+      "label": "beta=3/4 L=6",
+      "control": "a: tightness measure, r raised, same f (float kappa scan)",
+      "r": 3.585231193926846,
+      "r_first_open": 3.606742581090407,
+      "rel_gap": 0.006,
+      "closes": false
+     },
+     {
+      "label": "beta=3/10 L=8",
+      "control": "a: tightness measure, r raised, same f (float kappa scan)",
+      "r": 1.411965811965812,
+      "r_first_open": 1.4204376068376068,
+      "rel_gap": 0.006,
+      "closes": false
+     },
+     {
+      "label": "beta=2/5 L=8",
+      "control": "a: tightness measure, r raised, same f (float kappa scan)",
+      "r": 1.63602520045819,
+      "r_first_open": 1.644205326460481,
+      "rel_gap": 0.005,
+      "closes": false
+     },
+     {
+      "label": "beta=1/2 L=8",
+      "control": "a: tightness measure, r raised, same f (float kappa scan)",
+      "r": 1.9418332900545312,
+      "r_first_open": 1.9534842897948586,
+      "rel_gap": 0.006,
+      "closes": false
+     },
+     {
+      "label": "beta=3/5 L=8",
+      "control": "a: tightness measure, r raised, same f (float kappa scan)",
+      "r": 2.3796436122017517,
+      "r_first_open": 2.393921473874962,
+      "rel_gap": 0.006,
+      "closes": false
+     },
+     {
+      "label": "beta=3/4 L=8",
+      "control": "a: tightness measure, r raised, same f (float kappa scan)",
+      "r": 3.631287494231657,
+      "r_first_open": 3.6530752191970466,
+      "rel_gap": 0.006,
+      "closes": false
+     },
+     {
+      "control": "b: f = 1, r = 1.735 > r_A(1/2) (float kappa scan)",
+      "closes": "False",
+      "min_violation": 0.0004246116077783746
+     },
+     {
+      "control": "c: kappa/4 (mu_f and junction fail)",
+      "closed": false,
+      "junction_ok": false,
+      "mu_f": -0.05470889969081235
+     },
+     {
+      "control": "d0 (guard only): interval [1/2, 51/100], r = 1.733 >= r_A(1/2)",
+      "closed": false,
+      "reason": "r >= r_A(b0)"
+     },
+     {
+      "control": "d1: next theta on [3/10, 31/100]",
+      "closed": false,
+      "reason": "kappa diverged at i=34",
+      "recursion_ran": true
+     },
+     {
+      "control": "d2: r = 1731/1000 < r_A(1/2) on [1/2, 51/100]",
+      "closed": false,
+      "reason": "kappa diverged at i=51",
+      "recursion_ran": true
+     },
+     {
+      "control": "d3: r = 2643/2000 on the triple-width [3/10, 33/100]",
+      "closed": false,
+      "reason": "not closed by I=150",
+      "recursion_ran": true
+     },
+     {
+      "control": "e1: i_J - 1 = 35 (beta=3/10 L=6)",
+      "pi_gt_mu": true,
+      "pi": 8.555796295530598e-05,
+      "mu": 6.887698886684291e-05
+     },
+     {
+      "control": "e2: r * 1.01, same f, kappa (beta=3/10 L=6)",
+      "mu": -0.002144582821367296,
+      "closes": false
+     },
+     {
+      "control": "e2: r * 1.01, same f, kappa (beta=2/5 L=6)",
+      "mu": -0.0021221191108724536,
+      "closes": false
+     },
+     {
+      "control": "e2: r * 1.01, same f, kappa (beta=1/2 L=6)",
+      "mu": -0.002242789024504877,
+      "closes": false
+     },
+     {
+      "control": "e1: i_J - 1 = 9 (beta=3/5 L=6)",
+      "pi_gt_mu": true,
+      "pi": 0.0005657309395691047,
+      "mu": 0.0003756993235980852
+     },
+     {
+      "control": "e2: r * 1.01, same f, kappa (beta=3/5 L=6)",
+      "mu": -0.0018750040659570178,
+      "closes": false
+     },
+     {
+      "control": "e1: i_J - 1 = 5 (beta=3/4 L=6)",
+      "pi_gt_mu": true,
+      "pi": 0.0006897449756386848,
+      "mu": 0.0006565928479862634
+     },
+     {
+      "control": "e2: r * 1.01, same f, kappa (beta=3/4 L=6)",
+      "mu": -0.001099144782716817,
+      "closes": false
+     },
+     {
+      "control": "e1: i_J - 1 = 31 (beta=3/10 L=8)",
+      "pi_gt_mu": true,
+      "pi": 0.00026358671019067526,
+      "mu": 0.00019890037398168363
+     },
+     {
+      "control": "e2: r * 1.01, same f, kappa (beta=3/10 L=8)",
+      "mu": -0.0019474711873776268,
+      "closes": false
+     },
+     {
+      "control": "e2: r * 1.01, same f, kappa (beta=2/5 L=8)",
+      "mu": -0.0022579673643607634,
+      "closes": false
+     },
+     {
+      "control": "e2: r * 1.01, same f, kappa (beta=1/2 L=8)",
+      "mu": -0.0019918378798364387,
+      "closes": false
+     },
+     {
+      "control": "e1: i_J - 1 = 10 (beta=3/5 L=8)",
+      "pi_gt_mu": true,
+      "pi": 0.0002833571813548188,
+      "mu": 0.0002108791796522494
+     },
+     {
+      "control": "e2: r * 1.01, same f, kappa (beta=3/5 L=8)",
+      "mu": -0.0021082647786703278,
+      "closes": false
+     },
+     {
+      "control": "e1: i_J - 1 = 5 (beta=3/4 L=8)",
+      "pi_gt_mu": true,
+      "pi": 0.0006863775956572938,
+      "mu": 0.0006688982751885738
+     },
+     {
+      "control": "e2: r * 1.01, same f, kappa (beta=3/4 L=8)",
+      "mu": -0.0010802983189173517,
+      "closes": false
+     },
+     {
+      "control": "f1: widened to [9/20, 39/80]",
+      "closed": false,
+      "shallow_closed": true,
+      "mu_int": 2.2093994812104624e-06,
+      "junction_ok": false
+     },
+     {
+      "control": "f2: r * 1.01",
+      "closed": false,
+      "shallow_closed": true,
+      "mu_int": -0.002420722947358717,
+      "junction_ok": true
+     },
+     {
+      "control": "f3: kappa * 9/10",
+      "closed": false,
+      "shallow_closed": true,
+      "mu_int": 0.0006265694583963926,
+      "junction_ok": false
+     }
+    ],
+    "sec": 128.5
+   }
+  }
+ ],
+ "all_pass": true,
+ "elapsed_sec": 148.9
+}

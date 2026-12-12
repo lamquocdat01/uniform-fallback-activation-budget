@@ -1,0 +1,657 @@
+{
+ "script": "code/p6b_checks.py",
+ "checks": [
+  {
+   "name": "K1a Lemma P6B.0: L-1 <= beta m - E[Y|T] <= L+|T| (exact, all E, stratified T, enumerated fallback), N<=8",
+   "ok": true,
+   "info": {
+    "tests": 12640,
+    "violations": 0,
+    "sec": 0.2
+   }
+  },
+  {
+   "name": "K1b Lemma P6B.0 for EVERY deterministic T (|T|<=min(m,3), empty set included) and c(G_T;A)=1-|T|/m, N<=8",
+   "ok": true,
+   "info": {
+    "tests": 5695,
+    "violations": 0,
+    "consistency_violations": 0,
+    "sec": 0.1
+   }
+  },
+  {
+   "name": "K2 Prop P6B.2: recursion = brute force (front-loaded grid), random arrangements <= recursion, no decay for r>r_A, decay for r<r_A",
+   "ok": true,
+   "info": {
+    "max_rel_gap_recursion_minus_grid": 0.00039923295902522454,
+    "random_violations": 0,
+    "plateau_beyond_rA_decay_below": true,
+    "criterion_note": "criterion changed after the first run (02-12-2026 19:21) failed under 'growth_beyond_rA'; Prop P6B.2(c) asserts a plateau (positive lower bound), not growth",
+    "rows": [
+     {
+      "beta": 0.3,
+      "r": 1.2264932589646447,
+      "recursion": 0.13048562174336267,
+      "brute": 0.13048509849360504
+     },
+     {
+      "beta": 0.3,
+      "r": 1.349142584861109,
+      "recursion": 0.10611428704439298,
+      "brute": 0.10611181751061548
+     },
+     {
+      "beta": 0.5,
+      "r": 1.5588457268119895,
+      "recursion": 0.08983924088194051,
+      "brute": 0.0898282199720162
+     },
+     {
+      "beta": 0.5,
+      "r": 1.7147302994931883,
+      "recursion": 0.07403554714015254,
+      "brute": 0.07403003706471564
+     },
+     {
+      "beta": 0.75,
+      "r": 2.381176179958132,
+      "recursion": 0.026286466904509177,
+      "brute": 0.02628431900961674
+     },
+     {
+      "beta": 0.75,
+      "r": 2.6192937979539446,
+      "recursion": 0.022090324806918055,
+      "brute": 0.02208150562117956
+     }
+    ],
+    "sec": 1.2
+   }
+  },
+  {
+   "name": "K3 Theorem P6B.1 certificates re-run exactly with the author's code (reproduction; independent: pc_independent_P6B.py A)",
+   "ok": true,
+   "info": {
+    "certificates": 10,
+    "failed": 0,
+    "sec": 2.4
+   }
+  },
+  {
+   "name": "K4 Lemma P6B.4 one-step deep-tail inequality (random beta, r<r_A, i, kappa<=kappahat, D)",
+   "ok": true,
+   "info": {
+    "tests": 4000,
+    "violations": "0",
+    "max_normalised_excess": -1.0326990422799927e-11,
+    "sec": 7.6
+   }
+  },
+  {
+   "name": "K5b Lemma P6B.3 relaxation >= exact max_S E L (enumeration of all S, n<=14; no content test)",
+   "ok": true,
+   "info": {
+    "cases": 6,
+    "violations": 0,
+    "ratio_exact_over_bound": [
+     0.261,
+     0.406,
+     0.279,
+     0.369,
+     0.28,
+     0.347
+    ],
+    "sec": 11.7
+   }
+  },
+  {
+   "name": "K5 Lemma P6B.3+P6B.0 end to end with content: exact max_S E L <= relaxation and ratio >= 0.70, n=200..480",
+   "ok": true,
+   "info": {
+    "cases": 20,
+    "violations": 0,
+    "ratio_below_0_70": 0,
+    "ratio_min": 0.7867139252220037,
+    "ratio_max": 0.8909419469248057,
+    "sec": 2.0
+   }
+  }
+ ],
+ "K3_rows": [
+  {
+   "beta": "1/10",
+   "r": "53/50",
+   "r_over_rA": 0.9588060757572883,
+   "I": 141,
+   "kappa_I": 0.07055711933555482,
+   "kappahat": 0.09789960840156639,
+   "C_bound": 0.09587397650409399,
+   "exponent": 0.058268908123975824,
+   "artanh": 0.1003353477310756,
+   "ok": true
+  },
+  {
+   "beta": "1/5",
+   "r": "59/50",
+   "r_over_rA": 0.9634659654947167,
+   "I": 43,
+   "kappa_I": 0.16272342491061215,
+   "kappahat": 0.17236426314277506,
+   "C_bound": 0.1910255673656995,
+   "exponent": 0.16551443847757333,
+   "artanh": 0.2027325540540822,
+   "ok": true
+  },
+  {
+   "beta": "3/10",
+   "r": "53/40",
+   "r_over_rA": 0.9722841860595791,
+   "I": 26,
+   "kappa_I": 0.21925880876112822,
+   "kappahat": 0.2221431114275543,
+   "C_bound": 0.28219651121395517,
+   "exponent": 0.2814124594381855,
+   "artanh": 0.30951960420311175,
+   "ok": true
+  },
+  {
+   "beta": "2/5",
+   "r": "3/2",
+   "r_over_rA": 0.9819805060619656,
+   "I": 17,
+   "kappa_I": 0.24418367597515359,
+   "kappahat": 0.24888888888888888,
+   "C_bound": 0.36444444444444446,
+   "exponent": 0.4054651081081644,
+   "artanh": 0.42364893019360184,
+   "ok": true
+  },
+  {
+   "beta": "1/2",
+   "r": "69/40",
+   "r_over_rA": 0.9959292143521046,
+   "I": 17,
+   "kappa_I": 0.2518501754685791,
+   "kappahat": 0.2520478890989288,
+   "C_bound": 0.4327347195967234,
+   "exponent": 0.5452270504833231,
+   "artanh": 0.5493061443340549,
+   "ok": true
+  },
+  {
+   "beta": "3/5",
+   "r": "1999/1000",
+   "r_over_rA": 0.9995,
+   "I": 12,
+   "kappa_I": 0.22734569143445912,
+   "kappahat": 0.24024018012007506,
+   "C_bound": 0.479999939939955,
+   "exponent": 0.6926470555182631,
+   "artanh": 0.6931471805599453,
+   "ok": true
+  },
+  {
+   "beta": "7/10",
+   "r": "119/50",
+   "r_over_rA": 0.999799979995999,
+   "I": 10,
+   "kappa_I": 0.18825840369173427,
+   "kappahat": 0.21008403361344538,
+   "C_bound": 0.4999159663865546,
+   "exponent": 0.8671004876833833,
+   "artanh": 0.8673005276940532,
+   "ok": true
+  },
+  {
+   "beta": "3/4",
+   "r": "529/200",
+   "r_over_rA": 0.999716031109406,
+   "I": 8,
+   "kappa_I": 0.16260611716852186,
+   "kappahat": 0.18760653371021402,
+   "C_bound": 0.49611274795330207,
+   "exponent": 0.9726710653102627,
+   "artanh": 0.9729550745276566,
+   "ok": true
+  },
+  {
+   "beta": "4/5",
+   "r": "2999/1000",
+   "r_over_rA": 0.9996666666666666,
+   "I": 7,
+   "kappa_I": 0.1349205944342789,
+   "kappahat": 0.1601067200237136,
+   "C_bound": 0.48005333332740346,
+   "exponent": 1.098278899766872,
+   "artanh": 1.0986122886681098,
+   "ok": true
+  },
+  {
+   "beta": "9/10",
+   "r": "2179/500",
+   "r_over_rA": 0.999793768207908,
+   "I": 5,
+   "kappa_I": 0.07076123157401326,
+   "kappahat": 0.09003713320925409,
+   "C_bound": 0.3923446933166752,
+   "exponent": 1.472013236522428,
+   "artanh": 1.4722194895832204,
+   "ok": true
+  }
+ ],
+ "K5b_rows": [
+  {
+   "n": 8,
+   "m": 8,
+   "bounds": [
+    2,
+    4,
+    9
+   ],
+   "exact_maxEL": 0.4496969696969697,
+   "relaxation_bound": 1.725944673594286,
+   "ok": true
+  },
+  {
+   "n": 10,
+   "m": 10,
+   "bounds": [
+    3,
+    6,
+    11
+   ],
+   "exact_maxEL": 0.893540936187995,
+   "relaxation_bound": 2.2017385067720987,
+   "ok": true
+  },
+  {
+   "n": 12,
+   "m": 6,
+   "bounds": [
+    2,
+    4,
+    8,
+    13
+   ],
+   "exact_maxEL": 0.6144139194139194,
+   "relaxation_bound": 2.205156192682345,
+   "ok": true
+  },
+  {
+   "n": 12,
+   "m": 18,
+   "bounds": [
+    3,
+    6,
+    13
+   ],
+   "exact_maxEL": 0.6663830267295452,
+   "relaxation_bound": 1.8058240135938646,
+   "ok": true
+  },
+  {
+   "n": 14,
+   "m": 14,
+   "bounds": [
+    2,
+    4,
+    8,
+    15
+   ],
+   "exact_maxEL": 0.39100516333362273,
+   "relaxation_bound": 1.3957026273476154,
+   "ok": true
+  },
+  {
+   "n": 14,
+   "m": 7,
+   "bounds": [
+    4,
+    8,
+    15
+   ],
+   "exact_maxEL": 1.5553098861922392,
+   "relaxation_bound": 4.488595905107882,
+   "ok": true
+  }
+ ],
+ "K5_rows": [
+  {
+   "n": 480,
+   "m": 480,
+   "r": "69/40",
+   "J": 1,
+   "bounds": [
+    279,
+    481
+   ],
+   "exact_maxEL": 160.1430536572324,
+   "relaxation_bound": 190.39665970820448,
+   "ratio": 0.8411022226054925,
+   "ok": true,
+   "size_constraint_dropped": false
+  },
+  {
+   "n": 480,
+   "m": 480,
+   "r": "69/40",
+   "J": 2,
+   "bounds": [
+    162,
+    279,
+    481
+   ],
+   "exact_maxEL": 85.38883253506528,
+   "relaxation_bound": 99.6414383907707,
+   "ratio": 0.8569610587132434,
+   "ok": true,
+   "size_constraint_dropped": false
+  },
+  {
+   "n": 480,
+   "m": 480,
+   "r": "69/40",
+   "J": 3,
+   "bounds": [
+    94,
+    162,
+    279,
+    481
+   ],
+   "exact_maxEL": 45.875136302131445,
+   "relaxation_bound": 52.3597418154324,
+   "ratio": 0.8761528363497451,
+   "ok": true,
+   "size_constraint_dropped": false
+  },
+  {
+   "n": 480,
+   "m": 480,
+   "r": "69/40",
+   "J": 4,
+   "bounds": [
+    55,
+    94,
+    162,
+    279,
+    481
+   ],
+   "exact_maxEL": 25.109399938923143,
+   "relaxation_bound": 28.30168024741844,
+   "ratio": 0.8872052725990895,
+   "ok": true,
+   "size_constraint_dropped": false
+  },
+  {
+   "n": 480,
+   "m": 480,
+   "r": "69/40",
+   "J": 5,
+   "bounds": [
+    32,
+    55,
+    94,
+    162,
+    279,
+    481
+   ],
+   "exact_maxEL": 13.785280581176647,
+   "relaxation_bound": 15.565886714611075,
+   "ratio": 0.8856084355436659,
+   "ok": true,
+   "size_constraint_dropped": false
+  },
+  {
+   "n": 240,
+   "m": 240,
+   "r": "69/40",
+   "J": 1,
+   "bounds": [
+    140,
+    241
+   ],
+   "exact_maxEL": 79.82937189032837,
+   "relaxation_bound": 95.64853556509352,
+   "ratio": 0.834611543383229,
+   "ok": true,
+   "size_constraint_dropped": false
+  },
+  {
+   "n": 240,
+   "m": 240,
+   "r": "69/40",
+   "J": 2,
+   "bounds": [
+    81,
+    140,
+    241
+   ],
+   "exact_maxEL": 42.29931316613711,
+   "relaxation_bound": 49.944192203622265,
+   "ratio": 0.846931571015965,
+   "ok": true,
+   "size_constraint_dropped": false
+  },
+  {
+   "n": 240,
+   "m": 240,
+   "r": "69/40",
+   "J": 3,
+   "bounds": [
+    47,
+    81,
+    140,
+    241
+   ],
+   "exact_maxEL": 22.561859415765287,
+   "relaxation_bound": 26.24079854082964,
+   "ratio": 0.85980079381578,
+   "ok": true,
+   "size_constraint_dropped": false
+  },
+  {
+   "n": 240,
+   "m": 240,
+   "r": "69/40",
+   "J": 4,
+   "bounds": [
+    28,
+    47,
+    81,
+    140,
+    241
+   ],
+   "exact_maxEL": 12.3396397155527,
+   "relaxation_bound": 14.351982329587898,
+   "ratio": 0.8597864345271263,
+   "ok": true,
+   "size_constraint_dropped": false
+  },
+  {
+   "n": 200,
+   "m": 600,
+   "r": "529/200",
+   "J": 1,
+   "bounds": [
+    76,
+    201
+   ],
+   "exact_maxEL": 30.90126910634779,
+   "relaxation_bound": 34.68381886497462,
+   "ratio": 0.8909419469248057,
+   "ok": true,
+   "size_constraint_dropped": false
+  },
+  {
+   "n": 200,
+   "m": 600,
+   "r": "529/200",
+   "J": 2,
+   "bounds": [
+    29,
+    76,
+    201
+   ],
+   "exact_maxEL": 11.408932008604053,
+   "relaxation_bound": 13.001278771329835,
+   "ratio": 0.8775238350986524,
+   "ok": true,
+   "size_constraint_dropped": false
+  },
+  {
+   "n": 200,
+   "m": 600,
+   "r": "529/200",
+   "J": 3,
+   "bounds": [
+    11,
+    29,
+    76,
+    201
+   ],
+   "exact_maxEL": 3.8302733744517323,
+   "relaxation_bound": 4.868699093346877,
+   "ratio": 0.7867139252220037,
+   "ok": true,
+   "size_constraint_dropped": false
+  },
+  {
+   "n": 300,
+   "m": 450,
+   "r": "1999/1000",
+   "J": 1,
+   "bounds": [
+    151,
+    301
+   ],
+   "exact_maxEL": 78.30014715270312,
+   "relaxation_bound": 90.60156422635791,
+   "ratio": 0.8642251137858826,
+   "ok": true,
+   "size_constraint_dropped": false
+  },
+  {
+   "n": 300,
+   "m": 450,
+   "r": "1999/1000",
+   "J": 2,
+   "bounds": [
+    76,
+    151,
+    301
+   ],
+   "exact_maxEL": 37.07552180272281,
+   "relaxation_bound": 42.10938444976008,
+   "ratio": 0.8804574630378871,
+   "ok": true,
+   "size_constraint_dropped": false
+  },
+  {
+   "n": 300,
+   "m": 450,
+   "r": "1999/1000",
+   "J": 3,
+   "bounds": [
+    38,
+    76,
+    151,
+    301
+   ],
+   "exact_maxEL": 17.442637785167705,
+   "relaxation_bound": 19.677054001238822,
+   "ratio": 0.8864455921130041,
+   "ok": true,
+   "size_constraint_dropped": false
+  },
+  {
+   "n": 300,
+   "m": 450,
+   "r": "1999/1000",
+   "J": 4,
+   "bounds": [
+    19,
+    38,
+    76,
+    151,
+    301
+   ],
+   "exact_maxEL": 8.138139675376298,
+   "relaxation_bound": 9.4070419134489,
+   "ratio": 0.8651114505763496,
+   "ok": true,
+   "size_constraint_dropped": false
+  },
+  {
+   "n": 350,
+   "m": 150,
+   "r": "53/40",
+   "J": 1,
+   "bounds": [
+    265,
+    351
+   ],
+   "exact_maxEL": 183.9520276450199,
+   "relaxation_bound": 217.04697986612177,
+   "ratio": 0.8475217105461896,
+   "ok": true,
+   "size_constraint_dropped": true
+  },
+  {
+   "n": 350,
+   "m": 150,
+   "r": "53/40",
+   "J": 2,
+   "bounds": [
+    200,
+    265,
+    351
+   ],
+   "exact_maxEL": 125.5937746322718,
+   "relaxation_bound": 151.66061678155523,
+   "ratio": 0.8281238550755146,
+   "ok": true,
+   "size_constraint_dropped": true
+  },
+  {
+   "n": 350,
+   "m": 150,
+   "r": "53/40",
+   "J": 4,
+   "bounds": [
+    114,
+    151,
+    200,
+    265,
+    351
+   ],
+   "exact_maxEL": 57.53124079693834,
+   "relaxation_bound": 71.32303035247854,
+   "ratio": 0.8066292263889917,
+   "ok": true,
+   "size_constraint_dropped": true
+  },
+  {
+   "n": 350,
+   "m": 150,
+   "r": "53/40",
+   "J": 6,
+   "bounds": [
+    65,
+    86,
+    114,
+    151,
+    200,
+    265,
+    351
+   ],
+   "exact_maxEL": 27.316210081349336,
+   "relaxation_bound": 33.531424578158585,
+   "ratio": 0.8146450806967007,
+   "ok": true,
+   "size_constraint_dropped": true
+  }
+ ],
+ "all_pass": true,
+ "elapsed_sec": 25.2
+}

@@ -1,0 +1,34 @@
+{
+ "script": "code/p6d_checks.py",
+ "K1": {
+  "cells": 2022,
+  "mismatches": 0,
+  "max_abs_diff": "0",
+  "ok": true
+ },
+ "K2": {
+  "cases": 10584,
+  "ok_cases": 10584,
+  "ok": true
+ },
+ "K3": {
+  "cases": 400,
+  "ok_cases": 400,
+  "ok": true
+ },
+ "K4": {
+  "found": {
+   "N": 4,
+   "m": 2,
+   "E": [
+    1,
+    2
+   ],
+   "lhs": "-1/2",
+   "rhs_with_beta": "1/4"
+  },
+  "ok": true
+ },
+ "all_pass": true,
+ "sec": 0.6
+}

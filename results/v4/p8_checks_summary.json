@@ -1,0 +1,44 @@
+{
+ "p6c_checks": {
+  "exit": 0,
+  "all_pass": true,
+  "sec": 149.1,
+  "log": "results\\v4\\p6c_checks_run.log",
+  "finished": "2026-12-03T15:11:44"
+ },
+ "p6b_checks": {
+  "exit": 0,
+  "all_pass": true,
+  "sec": 25.4,
+  "log": "results\\v4\\p6b_checks_run.log",
+  "finished": "2026-12-03T16:16:51"
+ },
+ "p6_checks": {
+  "exit": 0,
+  "all_pass": true,
+  "sec": 20.2,
+  "log": "results\\v4\\p6_checks_run.log",
+  "finished": "2026-12-03T15:12:32"
+ },
+ "p6d_checks": {
+  "exit": 0,
+  "all_pass": true,
+  "sec": 0.7,
+  "log": "results\\v4\\p6d_checks_run.log",
+  "finished": "2026-12-03T15:12:33"
+ },
+ "pc_independent_P6C": {
+  "exit": 0,
+  "all_ok": true,
+  "sec": 421.7,
+  "log": "results\\v4\\p8_pc_independent_P6C_run.log",
+  "finished": "2026-12-03T15:19:35"
+ },
+ "pc_independent_P6B": {
+  "exit": 0,
+  "all_ok": true,
+  "sec": 402.3,
+  "log": "results\\v4\\p8_pc_independent_P6B_run.log",
+  "finished": "2026-12-03T15:26:17"
+ }
+}

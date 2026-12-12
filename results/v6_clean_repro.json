@@ -1,0 +1,18 @@
+{
+ "date": "2026-12-12",
+ "where": "repository root, fresh virtual environment (.venv) from requirements.txt",
+ "environment": {"python": "3.11.9", "numpy": "2.4.6", "scipy": "1.17.1", "highspy": "1.16.1", "numba": "0.68.1",
+                 "os": "Windows 11, 4 cores, 32 GB", "C compiler of implementation (II)": "clang with libomp, via CC"},
+ "commands": [
+  {"cmd": "python theory/p6b_cert.py exact 17 1/10:53/50 ... 9/10:2179/500", "rc": 0, "secs": 2, "result": "ten point certificates identical; only timing fields differ"},
+  {"cmd": "python theory/p6c_cert.py results/v4/p6c_specs.json", "rc": 0, "secs": 9, "result": "ten hybrid certificates identical; only timing fields differ"},
+  {"cmd": "python theory/p6b_checks.py", "rc": 0, "secs": 26, "result": "all checks pass; only timing fields differ"},
+  {"cmd": "python theory/p6_checks.py", "rc": 0, "secs": 38, "result": "all checks pass; floating-point LP diagnostics differ at solver level (collapse max diff 2.2e-16 -> 3.3e-16, rational bracket width 3.0e-11 -> 2.9e-11, rational end points re-derived from the new LP solution)"},
+  {"cmd": "python theory/v5_numbers.py", "rc": 0, "secs": 5, "result": "macros equal except the two quantities above and the check time"},
+  {"cmd": "python cells/verify_lower.py", "rc": 0, "secs": 3, "result": "all_ok: window sums, Lambda, Xi*, L_G recomputed from the definitions equal the stored values"},
+  {"cmd": "python cells/p6i_one_cert.py p6h_upper.json B36_mu1 S2_B36 --II", "rc": 0, "secs": 101, "result": "I and II agree; vmin, number of near vertices and exact U(w) equal the stored values"},
+  {"cmd": "python cells/p6i_s4_cert.py p6i_s4_policy_B32_it23.json \"B=32,gamma=0.5,K=960,first=1\" R1_B32_it23", "rc": 0, "secs": 1223, "result": "feasible and (K) by both codes; I and II agree; vmin 4439686243060, 700790 near vertices, exact U2 equal the stored values; PASS"},
+  {"cmd": "python theory/v6_numbers.py", "rc": 0, "secs": 1, "result": "all macros equal except the wall-clock minutes of the two-probe certificate (15 -> 20)"}
+ ],
+ "after_run": "stored result files restored (they differ only in the fields listed); tables regenerated from the stored files: 13 of 13 .tex files identical to the paper source"
+}
