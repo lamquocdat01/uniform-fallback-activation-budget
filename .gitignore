@@ -7,3 +7,5 @@ results/v4/*.log
 cells/*.log
 cells/*.tmp
 cells/p6i_pc_results.json
+p16/numbers_v7.*
+p16/tab_points.tex

@@ -1,4 +1,4 @@
-# Checking an untrusted prediction under a hard activation budget: an exact game, certified rates, and the limits of uniform fallback
+# Uniform fallback is suboptimal on an interval of budget shares: checking an untrusted prediction under a hard activation budget
 
 Code, certificates and derived data for the paper of the same title (Dat Lam Quoc). A policy activates at most
 *m* of *N* blocks online; each activation reveals whether an event occupies the block, and an untrusted prediction
@@ -7,7 +7,7 @@ certificates of the computer-assisted proofs (point, interval and hybrid certifi
 evaluations of the cell policies and dual window certificates beyond uniform fallback), run the machine checks of the
 lemmas and the independent re-computations, and regenerate every number and table of the paper.
 
-Release tag: **`v6-tcs-submission`**.
+Release tag: **`v7`**.
 
 ## Requirements
 
@@ -52,6 +52,23 @@ python cells/p6h_lower.py 2/5 1 1200
 python theory/v6_numbers.py                 # numbers of Section 7 and Table D.1 (tables/)
 ```
 
+Mixed adversary for uniform fallback and separation on an interval of beta (Section 7.5, Appendix D.1; directory `p16/`,
+details in `p16/README.md`):
+
+```bash
+python p16/p16_uf_check.py "1/2|B24r2"        # condition (C) and the bound L in exact arithmetic, implementation (II)
+P16_RUNS=2 python p16/p16_uf_lower.py 1/2 24   # propose and certify the distribution again, implementation (I) (about 3 GB)
+python p16/p16_na_cert.py B22_mu1 B22_mu1      # exact U(w) of a cell policy, both v6 programs of cells/
+python p16/p16_interval_check.py               # Delta of every stored subinterval certificate, implementation (II)
+python p16/p17_na_int.py                       # every subinterval again with an integer screen (about 10 minutes)
+python p16/v7_numbers.py                       # numbers and Table 'points' of Section 7.5, with consistency asserts
+```
+
+`p16_interval_check.py` and `p17_na_int.py` resume: entries already in their output file are skipped; move
+`p16/p16_interval_check.json` or `p16/p17_na_int.json` away to recompute everything.
+`p16/MANIFEST_release_add.json` lists the sha256 of every file added for Section 7.5 (paths relative to the repository
+root). `v7_numbers.py` writes `numbers_v7.tex`, `numbers_v7.json` and `tab_points.tex` next to itself.
+
 | Command | Output |
 |---|---|
 | `p6b_cert.py`, `p6c_cert.py`, `p8_regen_interval.py`, `p8_run_checks.py`, `p6b_checks.py`, `p6_checks.py`, `p6_rate_lp.py`, `p6b_na.py`, `p8_position_lp.py` | `results/v4/` (certificates, LP values, check summaries) |
@@ -80,6 +97,7 @@ Supplement S1 also cites `theory/p5_checks.py` (output `results/p5_checks.json`)
 ```
 theory/   generators, certificates and machine checks (uniform fallback); v5_numbers.py, v6_numbers.py
 cells/    cell policies, dual multipliers, the two certificate implementations and their results (Section 7)
+p16/      mixed adversary, subinterval certificates (two implementations and an integer screen), numbers of Section 7.5
 p6/       independent checkers of the uniform-fallback certificates, their outputs, THEORY_P6C_03.md
 results/  certificates, LP values, check summaries; video_macros.tex (macros of the video illustration of S1)
 tables/   numbers_v5.json, numbers_v6.json and the maps NUMBERS_MAP_v5.md, NUMBERS_MAP_v6.md
