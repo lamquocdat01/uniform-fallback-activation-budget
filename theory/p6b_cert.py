@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
-"""p6b_cert.py -- P6B Viec 2: certificate for Theorem P6B.1 (SS(r), true weights), see P6/THEORY_P6B_03.md section 4.
+"""p6b_cert.py -- P6B, step 2: certificate for Theorem P6B.1 (SS(r), true weights); paper: Theorem 'Certified rate of
+stratified probing at ten values, advice last' and Appendix B.
 
 End region (strata i = 1..I counted from the end, normalised n = 1, stratum i = [r^-i, r^-i+1)):
   B_0(D) = D,

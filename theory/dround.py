@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""dround.py -- directed decimal rounding for printed bounds (P8, PROOF_CHECK_P6C M1).
+"""dround.py -- directed decimal rounding for printed bounds (added after the independent proof check).
 
 A printed LOWER bound (exponent ln r, fraction of a barrier, reduction factor) is rounded DOWN; a printed UPPER bound
 (ratio C*/lower bound, class-bracket ratio) is rounded UP. Uses the exact decimal expansion of the float (Decimal), so

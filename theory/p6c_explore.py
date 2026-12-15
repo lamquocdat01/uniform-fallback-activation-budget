@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""p6c_explore.py -- P6C Viec 1, numeric plan E1 (declared in P6/PREREG_P6C_03.md section 1), floating point.
+"""p6c_explore.py -- P6C, step 1, numeric plan E1 (fixed before the runs), floating point.
 
 Deep (constant-weight) stratum map of SS_f(r): one probe per geometric stratum of ratio r, relative position with
 density f, piecewise constant on L equal cells (sum f_i / L = 1). Adversary: theta in [0,1]^L (fraction of cell i

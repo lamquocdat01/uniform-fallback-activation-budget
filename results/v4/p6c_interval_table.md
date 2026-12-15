@@ -1,6 +1,6 @@
-# P6C — Định lý P6C.5 (SS(r) đều, theo khoảng β), sinh lại sạch bởi `code/p8_regen_interval.py` (P8)
+# P6C — Theorem P6C.5 (uniform SS(r), on intervals of β), regenerated cleanly by `theory/p8_regen_interval.py` (P8)
 
-Cận đúng trên **cả** khoảng [β₀, β₁] nằm ở đầu β₁ (PROOF_CHECK_P6C M1); mọi cận dưới làm tròn xuống.
+The bound valid on the **whole** interval [β₀, β₁] is the one at the end β₁; every lower bound is rounded down.
 
 | [β₀, β₁] | r | θ | I | ln r | ln r / ln r_A(β₁) | ln r / ln(1/(1−β₁)) |
 |---|---|---|---|---|---|---|

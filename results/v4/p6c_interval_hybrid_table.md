@@ -1,8 +1,8 @@
-# P6C — Hệ quả P6C.8 (chính sách lai theo khoảng β, L = 6), sinh lại sạch bởi `code/p8_regen_interval.py`
+# P6C — Corollary P6C.8 (hybrid policy on intervals of β, L = 6), regenerated cleanly by `theory/p8_regen_interval.py`
 
-Mọi cận dưới làm tròn xuống. Cột cuối: ln r chia cho cận đều P6C.5 lớn nhất trên các khoảng đều chồng lên [β₀, β₁] (cận dưới của hệ số cải thiện).
+Every lower bound is rounded down. Last column: ln r divided by the largest uniform bound of Theorem P6C.5 over the uniform intervals that overlap [β₀, β₁] (a lower bound on the improvement factor).
 
-| [β₀, β₁] | r | r_e | I_e | i_J | μ_int | ln r | ln r / ln(1/(1−β₁)) | ln r / cận P6C.5 |
+| [β₀, β₁] | r | r_e | I_e | i_J | μ_int | ln r | ln r / ln(1/(1−β₁)) | ln r / bound of P6C.5 |
 |---|---|---|---|---|---|---|---|---|
 | [3/10, 13/40] | 968/687 | 249/193 | 28 | 40 | 6.89e-05 | 0.34289 | 0.8724 | 1.139 |
 | [13/40, 7/20] | 4156/2849 | 259/192 | 27 | 40 | 1.18e-05 | 0.37758 | 0.8765 | 1.167 |

@@ -1,11 +1,11 @@
 # -*- coding: utf-8 -*-
-"""p6_rate_lp.py -- P6A Viec 1 (02-12-2026): exact beta - rho_last(N,m,x) through the collapsed game.
+"""p6_rate_lp.py -- P6A, step 1 (02-12-2026): exact beta - rho_last(N,m,x) through the collapsed game.
 
 Stage A  exact LP (collapsed game, HiGHS IPM) on the grid beta in {0.3,0.4,0.5,0.6,0.75}, x = 1..12, n <= NMAX;
          K1 cross-check vs the full history-tree LP of p5_checks.py (N <= 7);
          K2 exact rational certificate (lo = hi) for n <= 6.
 Output:  results/v4/p6_rate_lp.json (written after every cell).
-Usage:   python code/p6_rate_lp.py [NMAX]
+Usage:   python theory/p6_rate_lp.py [NMAX]
 """
 from __future__ import annotations
 
@@ -35,7 +35,7 @@ def ram_ok():
 def dump(R):
     OUT.parent.mkdir(parents=True, exist_ok=True)
     txt = json.dumps(R, indent=1)
-    for k in range(20):                      # Google Drive may lock the file for a moment
+    for k in range(20):                      # a file-sync client may lock the file for a moment
         try:
             tmp = OUT.with_suffix(".tmp")
             tmp.write_text(txt, encoding="utf-8")

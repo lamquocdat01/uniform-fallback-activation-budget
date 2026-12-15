@@ -3,7 +3,7 @@
 
 Every value is read from the stored certificate files and computed with exact fractions; nothing is typed by hand.
 Directed rounding (7 decimals): upper bounds on a gap and ratios U/threshold are rounded UP, lower bounds DOWN.
-Inputs  (--src, default: cells/ of the code repository, or P6/ of the working copy):
+Inputs  (--src, default: cells/ of this repository):
   p6i_one_cert.json   (S2_B36, R2_B45, S3_B39: exact U by two implementations)
   p6h_lower.json      (rational dual certificates at grid G = 1200)
   p6i_s4_cert.json    (R1_B32_it23: two-probe policy, x = 2)

@@ -1,8 +1,8 @@
 # NUMBERS_MAP_v6 — the numbers of Section 7 (Beyond uniform fallback), Appendix D and Table D.1
 
-Every macro below is written by `theory/v6_numbers.py` (topic copy `code/v6_numbers.py`) into `numbers_v6.tex`
-(`numbers_v6.json` holds the exact fractions). Nothing is typed by hand. Inputs (folder `cells/` of the code
-repository, `P6/` of the topic): `p6i_one_cert.json`, `p6h_lower.json`, `p6i_s4_cert.json`. The script asserts:
+Every macro below is written by `theory/v6_numbers.py` into `numbers_v6.tex`
+(`numbers_v6.json` holds the exact fractions). Nothing is typed by hand. Inputs (folder `cells/` of this
+repository): `p6i_one_cert.json`, `p6h_lower.json`, `p6i_s4_cert.json`. The script asserts:
 agreement of the two implementations (vmin, number of near vertices, exact U), F ≤ 1, L_G recomputed from the stored
 sums equals the stored value, L < U < UF bound, L(n) increasing at n = G. Directed rounding: upper bounds and
 ratios UP, lower bounds DOWN (7 decimals; ratios 4). All other numbers of the paper: `NUMBERS_MAP_v5.md` (unchanged,

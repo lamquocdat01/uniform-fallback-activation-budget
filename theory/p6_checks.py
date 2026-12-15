@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
-"""p6_checks.py -- P6A (02-12-2026), revised in P6B (02-12-2026) after PROOF_CHECK_P6A_03.md (m2, M3):
-machine checks of THEORY_P6_03.md (exact rationals unless stated).
+"""p6_checks.py -- P6A (02-12-2026), revised in P6B (02-12-2026) after the independent proof check:
+machine checks of the phase-P6 statements (exact rationals unless stated).
 
 C1  Collapse Lemma P6.1: (a) collapsed LP (p6_core.CollapsedLP) = full history-tree LP (p5_checks.AdaptiveLP),
         RECOMPUTED on every run: all 3 <= N <= 7, 1 <= m < N, x in {0, 0.5, 1, 1.5, 2} (100 cells, HiGHS float);
@@ -20,8 +20,8 @@ C2  Theorem P6.2 (SPV barrier with uniform fallback): (a) f_{n,k} decreasing and
       (c3) final inequality along the proof route (adversary D_k, exact evaluator) for n up to 4000, where the
            bound of P6.2 is positive: structured / random / hill-climbed T and two-point mixtures (Jensen step).
            P6.2 has content only from m ~ 49 (beta = 1/2, x = 1).
-    (d) ln(1/(1-beta)) < C*_beta on beta = 0.01..0.99 (an analytic proof is in THEORY_P6_03.md).
-Usage: python code/p6_checks.py -> results/v4/p6_checks.json (field all_pass)
+    (d) ln(1/(1-beta)) < C*_beta on beta = 0.01..0.99 (an analytic proof is in the paper).
+Usage: python theory/p6_checks.py -> results/v4/p6_checks.json (field all_pass)
 """
 from __future__ import annotations
 
@@ -101,7 +101,7 @@ def restricted_pi(N, m, beh, S):
 
 
 def c1a():
-    """C1a recomputed on every run (PROOF_CHECK m2): collapsed LP = full history-tree LP, N <= 7."""
+    """C1a recomputed on every run (independent proof check): collapsed LP = full history-tree LP, N <= 7."""
     from p5_checks import AdaptiveLP
     from p6_core import CollapsedLP
     t0 = time.time()

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""p5_checks.py -- P5B PHA 1 (24-11-2026): numeric checks of the background statements
+"""p5_checks.py -- phase P5B (24-11-2026): numeric checks of the background statements
 (supplement S1; exact rationals unless stated).
 
 Part R: regression tests of correctness issues found while the statements were checked.
@@ -60,7 +60,7 @@ def theta0(b):
 
 
 # =====================================================================================================
-# Part R -- reproduce the reviewer's findings (before any fix)
+# Part R -- reproduce the findings of an independent check (before any fix)
 # =====================================================================================================
 def part_R():
     R = {}
@@ -837,7 +837,7 @@ def b9_constants_and_scope():
                         lo = mid
                 if best is None or hi < best[0]:
                     best = (hi, sv, dl)
-        # P5C: local refinement around the grid optimum (PROOFCHECK3 K2 found 6 547 at x=1, 240 242 at x=2)
+        # P5C: local refinement around the grid optimum (the independent check found 6 547 at x=1, 240 242 at x=2)
         for (fs, fd, n) in ((0.07, 0.2, 29), (0.02, 0.05, 31), (0.005, 0.012, 21)):   # three zooms
             _, sv0, dl0 = best
             for sv in np.linspace((1 - fs) * sv0, (1 + fs) * sv0, n):
@@ -886,7 +886,7 @@ def b9_constants_and_scope():
 
 
 def b10_ceiling_attainment(Nmax=40, Wmax=7):
-    """P5C (PROOFCHECK3 MAJOR 1): Theorem 3's attainment. A uniformly random set of m blocks activates every
+    """P5C (after the independent check): Theorem 3's attainment. A uniformly random set of m blocks activates every
     block with probability m/N = beta exactly, so it attains beta on every instance; the periodic schedule of stride
     K = ceil(N(W+1)/m) covers (W+1)/K <= m/N, with equality iff m divides N(W+1)."""
     viol, eq_ok, n = 0, True, 0
@@ -915,7 +915,7 @@ def b10_ceiling_attainment(Nmax=40, Wmax=7):
 # =====================================================================================================
 def main():
     RESULT["meta"] = dict(script="code/p5_checks.py", date="2026-11-24", python=sys.version.split()[0],
-                          numpy=np.__version__, purpose="P5B PHA 1 checks after R2 (23-11-2026)")
+                          numpy=np.__version__, purpose="P5B checks of the background statements (23-11-2026)")
     RESULT["R_reproduction"] = part_R()
     rep = RESULT["R_reproduction"]
     check("R reproduce item 2", rep["R1_item2_stride_rounding"]["reproduced"])

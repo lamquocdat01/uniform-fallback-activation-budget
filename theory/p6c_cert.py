@@ -1,12 +1,12 @@
 # -*- coding: utf-8 -*-
-"""p6c_cert.py -- P6C Viec 1: exact rational certificate for Theorem P6C.1 (hybrid policy H(r_e, i_J; r, f, L)),
-see P6/THEORY_P6C_03.md.
+"""p6c_cert.py -- P6C, step 1: exact rational certificate for Theorem P6C.1 (hybrid policy H(r_e, i_J; r, f, L)),
+see p6/THEORY_P6C_03.md.
 
 Policy: shallow part [u_J, 1] = SS(r_e) of P6B (uniform probe, ratio r_e), u_J = r_e^{-i_J};
 deep part = geometric strata of ratio r, one probe per stratum, relative position with density f, piecewise
 constant on L equal cells (f rational, sum f_i / L = 1).
 Certificate (all exact Fractions):
-  (1) shallow: P6B certificate C(beta, r_e, 17, I_e) closes (code/p6b_cert.py, exact mode) and i_J >= I_e;
+  (1) shallow: P6B certificate C(beta, r_e, 17, I_e) closes (theory/p6b_cert.py, exact mode) and i_J >= I_e;
   (2) deep: T := max_{theta in [0,1]^L} Phi_kappa(theta) computed EXACTLY (active-set enumeration, 3^L systems),
       mu_f := kappa - T > 0, where
          Phi_kappa(theta) = -(beta/(2L^2)) theta'M theta + (1/L) a'theta + r kappa - beta^2,
@@ -72,7 +72,7 @@ def solve(A, B):
 
 def box_max_exact(H, g, const):
     """exact max over [0,1]^L: enumerate free sets F; fixed coordinates at 0/1; skip singular H_FF (a maximiser
-    then also lies on a lower face, see THEORY_P6C section 2)."""
+    then also lies on a lower face, see p6/THEORY_P6C_03.md, Lemma P6C.2)."""
     L = len(g)
     best, arg, count = None, None, 0
     for mask in range(1 << L):
@@ -177,7 +177,7 @@ def certify_hybrid(beta, r, f, kappa, r_e, i_J=None, shallow=None):
 def main():
     spec_file = sys.argv[1] if len(sys.argv) > 1 else None
     specs = json.loads(Path(spec_file).read_text(encoding="utf-8")) if spec_file else []
-    specs = specs["specs"] if isinstance(specs, dict) else specs   # P9 (REVIEW_v5 MAJOR-B1): results/v4/p6c_specs.json
+    specs = specs["specs"] if isinstance(specs, dict) else specs   # P9: results/v4/p6c_specs.json
     R = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else dict(script="code/p6c_cert.py", rows=[])
     t0 = time.time()
     for sp in specs:

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""p6d_checks.py -- P6D V1 small-size checks in exact rational arithmetic (declared in P6/PREREG_P6D_03.md section 2).
+"""p6d_checks.py -- P6D V1 small-size checks in exact rational arithmetic (checks fixed before the runs).
 
 K1  Lemma P6D.0 (exact reduction): for every E with |E| = m, a probe set T and an adaptive continuation rule
     (random, history dependent) on blocks tau+1..n, then a uniform subset of A: beta m - E[Y] equals

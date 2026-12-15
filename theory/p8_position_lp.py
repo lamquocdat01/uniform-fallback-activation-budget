@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 """p8_position_lp.py -- P8 (03-12-2026): exact value of rho(N, m, x; A) on the canonical family for an ARBITRARY
 position of the advised set A (full game on all N blocks, no collapse), with a rational certificate.
-Written for the footnote "advice last is not always the worst position" (PROMPT_03_P8, addition of 14:00); it does
-not import any code of the independent checker (P6/pc_independent_P6D.py).
+Written for the footnote "advice last is not always the worst position"; it does not import any code of the
+independent checker of phase P6D (not part of this repository).
 
 Game (Definition def:canon, Assumption F, hard budget m): blocks 1..N in time order; at block t the policy activates
 or skips as a function of the outcomes of its past activations (hit / miss); at most m activations on every path.
@@ -16,7 +16,7 @@ Certificate (exact, Fractions):
     consistency row: for every feasible G, min_E hits_E <= sum nu_E hits_E + mu (hits_A - (m - x)), whose maximum
     over ALL policies is an exact best response (backward induction over histories, perfect recall).
   lo == hi  =>  the value is exact.
-Usage: python code/p8_position_lp.py   (N = 8, m = 6, x = 1; A first = {1..6}, A last = {3..8})
+Usage: python theory/p8_position_lp.py   (N = 8, m = 6, x = 1; A first = {1..6}, A last = {3..8})
 Output: results/v4/p8_position_lp.json
 """
 from __future__ import annotations

@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """p8_run_checks.py -- P8 (03-12-2026): run the machine checks one after the other (one heavy process at a time),
 each with its own log, and summarise all_pass / all_ok in results/v4/p8_checks_summary.json.
-Usage: python code/p8_run_checks.py [names...]   (default: all)
+Usage: python theory/p8_run_checks.py [names...]   (default: all)
 """
 from __future__ import annotations
 

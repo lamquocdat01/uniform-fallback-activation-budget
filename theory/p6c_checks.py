@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """p6c_checks.py -- P6C: machine checks of the key inequalities (exact rationals where it matters), with negative
-controls (parameters just outside a threshold must NOT close). See P6/THEORY_P6C_03.md.
+controls (parameters just outside a threshold must NOT close). See p6/THEORY_P6C_03.md.
 
 Q1  Lemma P6C.2 (exact box max): enumeration max >= value at every point of a fine rational grid and at random points
     (random indefinite quadratics, L <= 4). (Only the ">=" direction is checked; the enumerated value is attained at a
@@ -22,7 +22,7 @@ Q8  negative controls (must NOT close):
     (b) f = 1, r > r_A -> no kappa closes (float scan);
     (c) kappa/4 -> not closed (mu_f and the junction both fail);
     (d0) interval with r >= r_A(b0): rejected by the guard mu <= 0 before the recursion (guard only, no content);
-    P8 (PROOF_CHECK_P6C m7, exact controls with content):
+    P8 (after the independent proof check; exact controls with content):
     (d1)-(d3) interval recursion (Lemma P6C.4) with r < r_A(b0) that must fail: next theta on [3/10, 31/100];
         r = 1731/1000 on [1/2, 51/100]; the certified r of [3/10, 31/100] on the triple-width interval [3/10, 33/100];
     (e) Theorem P6C.1, exact: i_J - 1 gives pi(u) > mu_f wherever i_J > I_e; r raised by 1 % with the same (f, kappa)

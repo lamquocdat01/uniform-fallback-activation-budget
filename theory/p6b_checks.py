@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""p6b_checks.py -- machine checks for P6/THEORY_P6B_03.md (P6B, Viec 2; revised in P7 after PROOF_CHECK_P6B m6, m7).
+"""p6b_checks.py -- machine checks for phase P6B (step 2; revised in P7 after the independent proof check).
 
 K1  Lemma P6B.0 (reduction to the linear loss), exact (Fraction), by full enumeration: every event set E (|E| = m),
     fallback hits computed by ENUMERATING the uniform b-subsets (not by the formula bR/Q0); checks
@@ -11,9 +11,9 @@ K1  Lemma P6B.0 (reduction to the linear loss), exact (Fraction), by full enumer
 K2  Proposition P6B.2 (constant-weight game): the recursion value beta(1-beta)a0 + l1 T_r^(J)(0) equals a brute-force
     maximisation over front-loaded per-stratum densities (grid) within grid error; random non-front-loaded
     arrangements never exceed it; for r > r_A the value does not decay with J (plateau), for r < r_A it decays.
-    Criterion change (recorded, PROOF_CHECK_P6B m7): the first run (02-12-2026 19:21) used 'value grows beyond r_A'
+    Criterion change (recorded after the independent proof check): the first run (02-12-2026 19:21) used 'value grows beyond r_A'
     and FAILED; Prop P6B.2(c) asserts a positive lower bound (plateau), not growth, so the criterion was changed to
-    'no decay for r > r_A, decay for r < r_A' before the second run. Both are reported in THEORY_P6B_03.md.
+    'no decay for r > r_A, decay for r < r_A' before the second run. Both runs were recorded.
 K3  Theorem P6B.1 certificates: re-run every exact (Fraction) certificate of results/v4/p6b_cert.json with the
     AUTHOR'S code and require 'closed' with the same I. This is a reproduction, not an independent check; the
     independent reimplementation is P6/pc_independent_P6B.py part A.
@@ -107,7 +107,7 @@ def k1():
 
 
 def k1b():
-    """every deterministic T subset of [n], |T| <= min(m, 3), empty set included (P7, PROOF_CHECK_P6B m6)."""
+    """every deterministic T subset of [n], |T| <= min(m, 3), empty set included (P7, after the independent proof check)."""
     t0 = time.time()
     tests = viol = cviol = 0
     for N in range(2, 9):
@@ -342,7 +342,7 @@ def k5b():
 
 
 def ss_bounds_int(n, r, J):
-    """A_0..A_J of THEORY_P6B section 4: A_j = ceil(n r^(j-J)) (exact rational ceiling), A_J = n + 1."""
+    """A_0..A_J of the stratified-probing certificate: A_j = ceil(n r^(j-J)) (exact rational ceiling), A_J = n + 1."""
     r = Fr(r)
     out = []
     for j in range(J):
@@ -400,7 +400,7 @@ def knot_bound_fine(n, m, bounds, K=129, Gc=4001):
 
 
 def k5():
-    """P7: end-to-end content check at moderate n (PROOF_CHECK_P6B m6)."""
+    """P7: end-to-end content check at moderate n (after the independent proof check)."""
     t0 = time.time()
     rows = []; viol = 0; low = 0
     cases = [(480, 480, "69/40", [1, 2, 3, 4, 5]), (240, 240, "69/40", [1, 2, 3, 4]),

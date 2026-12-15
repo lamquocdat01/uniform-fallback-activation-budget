@@ -1,10 +1,10 @@
 # -*- coding: utf-8 -*-
-"""p6c_tables.py -- P6C Viec 3: ratio tables (old -> new) from the exact certificates.
+"""p6c_tables.py -- P6C, step 3: ratio tables (old -> new) from the exact certificates.
 Reads results/v4/p6b_cert.json (P6B, exact rows), results/v4/p6c_cert.json (P6C, closed rows; best exponent per beta),
 results/v4/p6c_explore.json (E1 float r_max per L). Closed forms: 1/gamma_beta = beta^2/(beta^2 + 1 - beta),
-C*_beta = ln(1+s*)/beta with e^{(1-beta)s*} = 1 + s* (as code/v4_numbers.py).
+C*_beta = ln(1+s*)/beta with e^{(1-beta)s*} = 1 + s* (as theory/v4_numbers.py).
 Output: results/v4/p6c_tables.json, results/v4/p6c_tables.md
-P8 (PROOF_CHECK_P6C M1): printed numbers use DIRECTED rounding (code/dround.py): lower bounds (ln r, fractions of the
+P8 (after the independent proof check): printed numbers use DIRECTED rounding (theory/dround.py): lower bounds (ln r, fractions of the
 barrier, reduction factors) are rounded down, upper bounds (C*/lower bound, class-bracket ratio) up. The JSON keeps the
 full floats and adds the printed strings under "printed".
 """
@@ -81,7 +81,7 @@ def main():
                                        encoding="utf-8")
     f = lambda x, d=3: "—" if x is None else f"{x:.{d}f}"   # neutral values only (r/r_B, phi)
     md = ["| β | 1/γ_β (HS) | ln r_β (P6B) | **ln r (P6C)** | r/r_B | ln r_B | C*_β | C*/LB HS | C*/LB P6B | **C*/LB P6C** | "
-          "C*/ln r_B (trần PASS) | giảm so HS: P6B | **P6C** | nếu PASS | ln r_B/ln r (kẹp lớp) | φ |",
+          "C*/ln r_B (PASS ceiling) | reduction vs HS: P6B | **P6C** | if PASS | ln r_B/ln r (class bracket) | φ |",
           "|" + "---|" * 16]
     for r in out:
         p = r["printed"]
@@ -92,7 +92,7 @@ def main():
                   f"{p['reduction_vs_HS_if_PASS']}× | {p['class_bracket_ratio_P6C']} | {f(r['phi_P6C'], 2)} |")
     md.append("")
     md.append("Lower bounds (ln r, 1/γ_β, reduction factors, the class floor C*/ln r_B) rounded down; upper bounds (C*, ratios upper/lower, class bracket, best reduction a class policy could give) rounded "
-              "up (code/dround.py).")
+              "up (theory/dround.py).")
     (V4 / "p6c_tables.md").write_text("\n".join(md) + "\n", encoding="utf-8")
     print("\n".join(md))
 

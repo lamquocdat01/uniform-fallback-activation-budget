@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
-"""pc_independent_P6B.py -- independent proof-check computations for P6/THEORY_P6B_03.md (phase P6B).
+"""pc_independent_P6B.py -- independent proof-check computations for phase P6B (paper: Theorem 'Certified rate of stratified
+probing at ten values, advice last' and its lemmas).
 
 Written from the statements of the note, NOT importing p6b_cert / p6b_checks / p6b_na.
 (p6_core is imported only in part B, for the exact LPs CollapsedLP / SPVLP that were checked in phase P6A.)

@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
-"""pc_independent.py -- independent proof-check of THEORY_P6_03.md (Lemma P6.1, Theorem P6.2, Cor. P6.3).
+"""pc_independent.py -- independent proof-check of Lemma P6.1, Theorem P6.2 and Cor. P6.3 (paper: Lemma 'Collapse onto the non-advised
+blocks', Theorem 'Barrier for uniform fallback, finite form', Corollary 'Exponent of the uniform-fallback class').
 
 Written by the independent checker. Does NOT import p6_core / p5_checks builders for the objects under test
 (only, optionally and clearly marked, p6_core.SPVLP for a cross-comparison of the authors' SPV optimum).

@@ -4,7 +4,7 @@
   "date": "2026-11-24",
   "python": "3.11.9",
   "numpy": "2.4.6",
-  "purpose": "P5B PHA 1 checks after R2 (23-11-2026)"
+  "purpose": "P5B checks of the background statements (23-11-2026)"
  },
  "R_reproduction": {
   "R1_item2_stride_rounding": {

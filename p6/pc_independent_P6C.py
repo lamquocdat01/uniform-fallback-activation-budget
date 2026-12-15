@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
-"""pc_independent_P6C.py -- independent re-computation for the proof check of phase P6C (PROOF_CHECK_P6C_03.md).
+"""pc_independent_P6C.py -- independent re-computation for the proof check of phase P6C (hybrid policy and interval certificates).
 
-Written by the checker from the definitions in P6/THEORY_P6C_03.md / THEORY_P6B_03.md. It does NOT import
-code/p6c_*.py, code/p6b_cert.py or any other author script; it only READS the author's result files
+Written by the checker from the definitions in p6/THEORY_P6C_03.md and the paper. It does NOT import
+theory/p6c_*.py, theory/p6b_cert.py or any other author script; it only READS the author's result files
 (results/v4/p6c_specs.json, p6c_cert.json, p6c_interval.json, *.md tables) to compare.
 
 Parts
@@ -469,7 +469,7 @@ def part_C():
         if b0 in ("3/10", "23/50", "1/2", "37/50", "89/100"):
             print("C", res, flush=True)
     print("C intervals reproduced:", sum(1 for x in rows if x["ok"]), "/", len(rows), flush=True)
-    # degenerate intervals = P6B certificates (table of THEORY_P6B section 4.1)
+    # degenerate intervals = P6B certificates (table of Theorem 'Certified rate of stratified probing at ten values')
     for b, r, I in (("3/10", "53/40", 26), ("1/2", "69/40", 17), ("3/4", "529/200", 8)):
         res = ss_certificate(b, b, r)
         res.update(I_P6B=I, ok=bool(res["closed"] and res["I"] == I))
@@ -709,7 +709,7 @@ def part_E():
         okrow = (e["r"] == m.group(3) and [s.strip() for s in m.group(4).split(",")] == e["f"] and e["kappa"] == m.group(5)
                  and e["r_e"] == m.group(6) and e["I_e"] == int(m.group(7)) and e["i_J"] == int(m.group(8))
                  and abs(float(m.group(9)) - e["mu_f"]) < 0.006 * e["mu_f"] and abs(float(m.group(10)) - e["pi_uJ"]) < 0.006 * e["pi_uJ"]
-                 and (m.group(11) == "có") == e["M_psd"] and int(m.group(12)) == e["kkt_points"]
+                 and (m.group(11) == "yes") == e["M_psd"] and int(m.group(12)) == e["kkt_points"]
                  and abs(float(m.group(13)) - e["exponent"]) < 6e-5 and abs(float(m.group(15)) - e["frac_of_barrier"]) < 6e-5)
         tmis += not okrow
     info["theory_table_3_1_rows"] = nrow

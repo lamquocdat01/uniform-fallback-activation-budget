@@ -89,7 +89,7 @@ Notes.
 - `results/v4/p9_clean_repro.json` records a re-run of the commands of Sections 4–6 from a clean checkout
   (3 December 2026); `results/v6_clean_repro.json` records the re-run of the fast commands from this repository.
 
-Supplement S1 also cites `theory/p5_checks.py` (output `results/p5_checks.json`) and `theory/validate_frontier.py`
+Online Resource 1 (the supplement) also cites `theory/p5_checks.py` (output `results/p5_checks.json`) and `theory/validate_frontier.py`
 (`results/frontier_general.csv`, `results/fig3_frontier_general.png`).
 
 ## Layout
@@ -98,12 +98,33 @@ Supplement S1 also cites `theory/p5_checks.py` (output `results/p5_checks.json`)
 theory/   generators, certificates and machine checks (uniform fallback); v5_numbers.py, v6_numbers.py
 cells/    cell policies, dual multipliers, the two certificate implementations and their results (Section 7)
 p16/      mixed adversary, subinterval certificates (two implementations and an integer screen), numbers of Section 7.5
-p6/       independent checkers of the uniform-fallback certificates, their outputs, THEORY_P6C_03.md
-results/  certificates, LP values, check summaries; video_macros.tex (macros of the video illustration of S1)
+p6/       independent checkers of the uniform-fallback certificates, their outputs, THEORY_P6C_03.md (derivation
+          record of the hybrid policy and the interval certificates, with the table that pc_independent_P6C.py checks)
+results/  certificates, LP values, check summaries; video_macros.tex (macros of the video illustration of Online Resource 1)
 tables/   numbers_v5.json, numbers_v6.json and the maps NUMBERS_MAP_v5.md, NUMBERS_MAP_v6.md
 ```
 
 The raw video corpora (BMC, LASIESTA, CDnet2014) are not redistributed. They are available from their maintainers.
+
+## Labels in file names and comments
+
+File names, the identifiers of the machine checks and the keys of the certificate files carry the labels of the
+derivation steps. They map to the paper as follows.
+
+| label | content | paper |
+|---|---|---|
+| P5 | background results (frontier, early verification, operational rules) | Appendices A and F, Online Resource 1 |
+| P6, P6A | exact game: Lemma P6.1 (collapse), Theorem P6.2 and Corollary P6.3 (barrier) | Sections 4–5, Appendix B |
+| P6B | stratified probing SS(r): Theorem P6B.1 (certificates), Lemma P6B.0 (linear loss), Lemma P6B.3 (Bellman relaxation), Lemma P6B.4 (deep tail), Proposition P6B.2 (constant-weight model); the class NA (`p6b_na.py`) | Sections 6.1–6.2 and 7.1, Appendices B–C |
+| P6C | hybrid policy and interval certificates; labels listed in `p6/THEORY_P6C_03.md` | Section 6.3, Appendix B |
+| P6D | exact reduction for a continuation after the first hit (small-size checks) | Section 7.2 |
+| P6H, P6I | cell policies, window certificates, one and two spare activations | Sections 7.2–7.4, Appendix D |
+| P7, P8, P9 | revisions of the code: directed rounding (`dround.py`), clean regeneration of the interval file, clean re-runs | — |
+| P16, P17 | mixed adversary for uniform fallback and separation on an interval of β | Section 7.5, Appendix D.1 |
+
+Within a phase, "step" or "task" numbers and identifiers such as K1–K5, Q1–Q9 or C1a–C2c3 name individual checks.
+Some JSON files keep, as metadata, the folder names of the working copy in which they were produced (`code/`, `P6/`);
+in this repository these folders are `theory/` and `p6/`.
 
 ## Licence
 

@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """p6h_lower.py -- certified lower bound on the optimal gap at fixed x (P6H, S2a/S3a; 08-12-2026).
 
-Grid Lemma (THEORY_P6H_03.md, Lemma W): for a grid of G cells and every window w = (i, j), 0 <= i, 1 <= j, i + j <= G,
+Grid Lemma (paper, Lemma 'Window certificates'): for a grid of G cells and every window w = (i, j), 0 <= i, 1 <= j, i + j <= G,
 j/G <= 1/mu, every adaptive policy with consistency >= 1 - x/m satisfies, when G | n,
     g * A_w + sum_{k=i}^{i+j-1} a_k kappa_{w,k} >= C_w,   a_k >= 0, sum_k a_k <= x,
   A_w = (1/mu)(1/(1-beta) - (i+j)/G),  C_w = beta (j/G - i/(G mu)),  kappa_{w,k} = (1 - i/G)(i+j-k)/G,

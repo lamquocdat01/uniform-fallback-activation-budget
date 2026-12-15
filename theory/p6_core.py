@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """p6_core.py -- P6A (02-12-2026): exact computation of rho_last(N, m, x) through the collapsed game.
 
-Collapse Lemma (THEORY_P6_03.md, Lemma P6.1).  Advice last, n = N - m non-advised blocks 1..n, budget m.
+Collapse Lemma (Lemma P6.1; paper: Lemma 'Collapse onto the non-advised blocks').  Advice last, n = N - m non-advised blocks 1..n, budget m.
 rho_last(N,m,x) * m  =  max over policies G acting on blocks 1..n only, with E[a | S = {}] <= x, of
       min over S subset of [n], |S| <= min(m, n), of   E[ hits_n(S) + (m - a(S)) (m - |S|)/m ]
 where a(S) = number of activations of the run on S among blocks 1..n and hits_n(S) the hits among them.

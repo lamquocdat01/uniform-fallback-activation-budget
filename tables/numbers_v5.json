@@ -1225,9 +1225,9 @@
   "nRatCertWidth": "results/v4/p6_checks.json[C1b]",
   "nGoptHalfTenOne": "results/v4/p6_rate_lp.json[cells]",
   "nGoptHalfTenFour": "results/v4/p6_rate_lp.json[cells]",
-  "nBarrierHalfOne": "formula of thm:barrier evaluated in code/v4_numbers.py (cross-check: PROOF_CHECK_P6A section 4.3)",
-  "nBarrierHalfTwo": "formula of thm:barrier evaluated in code/v4_numbers.py (cross-check: PROOF_CHECK_P6A section 4.3)",
-  "nBarrierHalfThree": "formula of thm:barrier evaluated in code/v4_numbers.py (cross-check: PROOF_CHECK_P6A section 4.3)",
+  "nBarrierHalfOne": "formula of thm:barrier evaluated in theory/v4_numbers.py (cross-check: p6/pc_independent_P6A.py)",
+  "nBarrierHalfTwo": "formula of thm:barrier evaluated in theory/v4_numbers.py (cross-check: p6/pc_independent_P6A.py)",
+  "nBarrierHalfThree": "formula of thm:barrier evaluated in theory/v4_numbers.py (cross-check: p6/pc_independent_P6A.py)",
   "nNtwoLo": "results/v4/p6b_fixf2.json[rows, L=48]",
   "nNtwoHi": "results/v4/p6b_fixf2.json[rows, L=48]",
   "nNtwoHalf": "results/v4/p6b_fixf2.json",
@@ -1244,9 +1244,9 @@
   "nKfiveRatioMin": "results/v4/p6b_checks.json",
   "nKfiveRatioMax": "results/v4/p6b_checks.json",
   "nChecksSec": "results/v4/p6b_checks.json",
-  "nIndepCerts": "P6/pc_independent_P6B.json[parts.A] (rows with closed = true)",
-  "nIndepAtwoCases": "P6/pc_independent_P6B.json[parts.A2]",
-  "nIndepSec": "P6/pc_independent_P6B.json",
+  "nIndepCerts": "p6/pc_independent_P6B.json[parts.A] (rows with closed = true)",
+  "nIndepAtwoCases": "p6/pc_independent_P6B.json[parts.A2]",
+  "nIndepSec": "p6/pc_independent_P6B.json",
   "nVideos": "results/video_macros.tex (video illustration, values unchanged)",
   "nVideosEv": "results/video_macros.tex (video illustration, values unchanged)",
   "nEvents": "results/video_macros.tex (video illustration, values unchanged)",
@@ -1290,8 +1290,8 @@
   "nSwDisjoint": "results/video_macros.tex (video illustration, values unchanged)",
   "nAlgAbove": "results/video_macros.tex (video illustration, values unchanged)",
   "nAlgCells": "results/video_macros.tex (video illustration, values unchanged)",
-  "nPosFirst": "results/v4/p8_position_lp.json (code/p8_position_lp.py)",
-  "nPosLast": "results/v4/p8_position_lp.json (code/p8_position_lp.py)",
-  "nPosDiff": "results/v4/p8_position_lp.json (code/p8_position_lp.py)"
+  "nPosFirst": "results/v4/p8_position_lp.json (theory/p8_position_lp.py)",
+  "nPosLast": "results/v4/p8_position_lp.json (theory/p8_position_lp.py)",
+  "nPosDiff": "results/v4/p8_position_lp.json (theory/p8_position_lp.py)"
  }
 }

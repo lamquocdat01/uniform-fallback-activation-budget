@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
-"""p6c_e2.py -- P6C E2 (declared in P6/PREREG_P6C_03.md section 1): choose rational parameters
+"""p6c_e2.py -- P6C E2 (numeric plan fixed before the runs): choose rational parameters
 (r, f, kappa, r_e) for Theorem P6C.1 from the float exploration E1 (results/v4/p6c_explore.json) and run the EXACT
-certificate code/p6c_cert.py:certify_hybrid. Parameter search is float (heuristic, untrusted); only the exact check
+certificate theory/p6c_cert.py:certify_hybrid. Parameter search is float (heuristic, untrusted); only the exact check
 counts. Writes the chosen specs to results/v4/p6c_specs.json and certificates to results/v4/p6c_cert.json.
 
 usage: python p6c_e2.py L [beta ...]   (L = number of cells; E1 must contain the row (beta, L))
@@ -83,7 +83,7 @@ def main():
         rmax = row[0]["rmax_opt"]
         PE.WARM[(beta, L)] = (row[0]["kappa"], np.array(row[0]["f"]))
         deep = None
-        for back in (0.005, 0.008, 0.016, 0.03):    # PREREG: r <= 0.995 r_max(L)
+        for back in (0.005, 0.008, 0.016, 0.03):    # rule fixed before the runs: r <= 0.995 r_max(L)
             deep = pick_deep(beta, L, rmax * (1 - back))
             if deep:
                 deep["backoff"] = back

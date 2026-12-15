@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
-"""p6c_interval.py -- P6C Viec 2: interval-in-beta version of the P6B certificate (SS(r), uniform probe), see
-P6/THEORY_P6C_03.md section 5 and P6/PREREG_P6C_03.md section 3.
+"""p6c_interval.py -- P6C, step 2: interval-in-beta version of the P6B certificate (SS(r), uniform probe), see
+p6/THEORY_P6C_03.md, section 5.
 
 For a rational interval beta in [b0, b1] and a fixed rational r < r_A(b0), compute knot values U_i(k) that are upper
 bounds of b_i^beta(delta_k) for EVERY beta in [b0, b1] (b_i^beta = relaxed Bellman value of P6B Lemma P6B.3 at the
@@ -19,8 +19,8 @@ Closing test (P6B.4 for each beta, monotone constants): kappa_I := max_k max_{be
 Modes: 'check' (degenerate intervals reproduce P6B certificates), 'cover b_lo b_hi width theta' (cover a band).
 Output: results/v4/p6c_interval.json
 P8 (03-12-2026): every closed cover2 row also records ln r / ln r_A(b1) and ln r / ln(1/(1-b1)) (the bound valid on
-the whole interval sits at b1, PROOF_CHECK_P6C M1); every run appends (mode, argv, script sha256, start time) to "runs".
-The file is regenerated from scratch by code/p8_regen_interval.py (no hand edits).
+the whole interval sits at b1, after the independent proof check); every run appends (mode, argv, script sha256, start time) to "runs".
+The file is regenerated from scratch by theory/p8_regen_interval.py (no hand edits).
 """
 from __future__ import annotations
 
@@ -238,7 +238,7 @@ def cover2(b_lo, b_hi, width, K=17, min_width=Fr(1, 2000), log=None, thetas=THET
                 rA1 = math.sqrt((1 + float(b1)) / (1 - float(b1)))
                 row.update(r=str(r), theta=th, r_over_rA_b0=float(r) / rA0, exponent=math.log(float(r)),
                            exp_over_artanh_b0=math.log(float(r)) / math.atanh(float(b0)),
-                           # P8 (PROOF_CHECK_P6C M1): the bound valid on the WHOLE interval is at the end b1
+                           # P8 (after the independent proof check): the bound valid on the WHOLE interval is at the end b1
                            exp_over_lnrA_b1=math.log(float(r)) / math.log(rA1),
                            exp_over_lnrB_b1=math.log(float(r)) / -math.log(1 - float(b1)),
                            closed=True, I=res["I"], kappa_I=res["kappa_I"], kappahat=res["kappahat"])

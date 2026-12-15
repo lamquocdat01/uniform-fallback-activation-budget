@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""p6b_na.py -- P6B Viec 3 (L1): the intermediate class NA next to the optimum and SPV, on the exact cells.
+"""p6b_na.py -- P6B, step 3 (L1): the intermediate class NA next to the optimum and SPV, on the exact cells.
 
 NA = policies whose behaviour after the first hit at a non-advised block is NON-ADAPTIVE (any distribution over
 continuation sets of the remaining non-advised blocks, oblivious to later outcomes; the advised phase is collapsed by
